@@ -1,0 +1,65 @@
+﻿@page "/"
+
+<PageTitle>SVG</PageTitle>
+
+<h3>Výukový Grafický Editor</h3>
+
+<div>
+    <button @onclick="()=>Pridat(TypTvaru.Kruh)">🔴 Přidat kruh</button>
+    <button @onclick="() => Pridat(TypTvaru.Obdelnik)">🟦 Přidat obdélník</button>
+    <span style="margin: 0 10px;"> | </span>
+    <button @onclick="PosunVse">➡️ Posunout vše</button>
+    <button style="color:darkred;">🗑️ Smazat vybraný</button>
+    <button @onclick="SmazatPosledni" style="color:red;">❌ Smazat poslední</button>
+</div>
+
+<div style="margin-top: 20px;">
+    <svg height="300" width="500" style="border: 1px solid #cccccc; background: white;" xmlns="http://www.w3.org/2000/svg">
+        @foreach (var obrazecAktualni in obrazceSeznam)
+        {
+            <g @onclick="() => Vybrat(obrazecAktualni)">
+                @((MarkupString)obrazecAktualni.Vykresli())
+            </g>
+        }     
+    </svg>
+</div>
+
+@code {
+    private List<Obrazec> obrazceSeznam = new List<Obrazec>();
+
+    private void Pridat(TypTvaru typ)
+    {
+        Obrazec novyObrazec = typ switch
+        {
+            TypTvaru.Kruh => new Kruh { Polomer = Random.Shared.Next(10, 30), Barva = "blue" },
+            TypTvaru.Obdelnik => new Obdelnik { Sirka = Random.Shared.Next(20, 60), Vyska = Random.Shared.Next(20, 50), Barva = "green" },
+            _ => throw new ArgumentException("Neznámý typ tvaru")
+        };
+        novyObrazec.X = Random.Shared.Next(30, 450);
+        novyObrazec.Y = Random.Shared.Next(30, 250);
+
+        obrazceSeznam.Add(novyObrazec);
+    }
+
+    private void SmazatPosledni()
+    {
+        if (obrazceSeznam.Count > 0)
+        {
+            obrazceSeznam.RemoveAt(obrazceSeznam.Count - 1);
+        }
+    }
+
+    private void PosunVse()
+    {
+        foreach (var obrazec in obrazceSeznam)
+        {
+            obrazec.Posun(10, 2);
+        }
+
+    }
+
+    private void Vybrat(Obrazec obrazec)
+    {
+        
+    }
+}
