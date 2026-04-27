@@ -9,7 +9,7 @@
     <button @onclick="() => Pridat(TypTvaru.Obdelnik)">🟦 Přidat obdélník</button>
     <span style="margin: 0 10px;"> | </span>
     <button @onclick="PosunVse">➡️ Posunout vše</button>
-    <button style="color:darkred;">🗑️ Smazat vybraný</button>
+    <button @onclick="SmazatVybrany" disabled="@(!JeNecoVybrane)" style="color:darkred;">🗑️ Smazat vybraný</button>
     <button @onclick="SmazatPosledni" style="color:red;">❌ Smazat poslední</button>
 </div>
 
@@ -26,6 +26,8 @@
 
 @code {
     private List<Obrazec> obrazceSeznam = new List<Obrazec>();
+
+    private bool JeNecoVybrane => obrazceSeznam.Any(o => o.Vybrano);
 
     private void Pridat(TypTvaru typ)
     {
@@ -60,6 +62,20 @@
 
     private void Vybrat(Obrazec obrazec)
     {
-        
+        //obrazec.Vybrano = !obrazec.Vybrano;
+        foreach (var o in obrazceSeznam)
+        {
+            o.Vybrano = false;
+        }
+        obrazec.Vybrano = true;
+    }
+
+    private void SmazatVybrany()
+    {
+        var vybrany = obrazceSeznam.FirstOrDefault(o => o.Vybrano);
+        if (vybrany != null)
+        {
+            obrazceSeznam.Remove(vybrany);
+        }
     }
 }

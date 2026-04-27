@@ -6,7 +6,7 @@
 
 		public override string Vykresli()
 		{
-			return $"<circle r=\"{Polomer}\" cx=\"{X}\" cy=\"{Y}\" fill=\"{Barva}\" />";
+			return $"<circle r=\"{Polomer}\" cx=\"{X}\" cy=\"{Y}\" fill=\"{Barva}\" stroke=\"{(Vybrano ? "black" : "none")}\" stroke-width=\"3\"/>";
 		}
 	}
 }
