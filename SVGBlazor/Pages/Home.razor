@@ -5,6 +5,13 @@
 <h3>Výukový Grafický Editor</h3>
 
 <div>
+    <select @bind="VybranaBarva">
+        @foreach (var barva in dostupneBarvy)
+        {
+            <option value="@barva">@barva</option>
+        }
+      
+    </select>
     <button @onclick="()=>Pridat(TypTvaru.Kruh)">🔴 Přidat kruh</button>
     <button @onclick="() => Pridat(TypTvaru.Obdelnik)">🟦 Přidat obdélník</button>
     <span style="margin: 0 10px;"> | </span>
@@ -27,14 +34,19 @@
 @code {
     private List<Obrazec> obrazceSeznam = new List<Obrazec>();
 
+    private readonly BarvaTvaru[] dostupneBarvy = Enum.GetValues<BarvaTvaru>();
+
+    private BarvaTvaru VybranaBarva { get; set; } = BarvaTvaru.Green;
+
     private bool JeNecoVybrane => obrazceSeznam.Any(o => o.Vybrano);
 
     private void Pridat(TypTvaru typ)
     {
+        var barva = VybranaBarva.ToString().ToLower();
         Obrazec novyObrazec = typ switch
         {
-            TypTvaru.Kruh => new Kruh { Polomer = Random.Shared.Next(10, 30), Barva = "blue" },
-            TypTvaru.Obdelnik => new Obdelnik { Sirka = Random.Shared.Next(20, 60), Vyska = Random.Shared.Next(20, 50), Barva = "green" },
+            TypTvaru.Kruh => new Kruh { Polomer = Random.Shared.Next(10, 30), Barva = barva },
+            TypTvaru.Obdelnik => new Obdelnik { Sirka = Random.Shared.Next(20, 60), Vyska = Random.Shared.Next(20, 50), Barva = barva },
             _ => throw new ArgumentException("Neznámý typ tvaru")
         };
         novyObrazec.X = Random.Shared.Next(30, 450);

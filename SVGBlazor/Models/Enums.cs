@@ -5,4 +5,13 @@
 		Kruh,
 		Obdelnik
 	}
+
+	public enum  BarvaTvaru
+	{
+		Red,
+		Green,
+		Blue,
+		Yellow,
+		Black
+	}
 }
